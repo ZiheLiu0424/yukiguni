@@ -339,7 +339,9 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
 .ct small{display:block;font-size:13px;color:var(--frost)}
 .chk input:checked + .ct{color:var(--frost);text-decoration:line-through;text-decoration-color:var(--frost)}
 .when{font:500 11.5px/1 var(--f-mono);padding:6px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.when[data-u="now"]{color:var(--ember)} .when[data-u="nov"]{color:var(--lamp)} .when[data-u="month"]{color:var(--ice)} .when[data-u="week"]{color:var(--frost)}
+.when[data-u="now"]{color:var(--ember)} .when[data-u="nov"]{color:var(--lamp)} .when[data-u="month"]{color:var(--ice)} .when[data-u="week"]{color:var(--frost)} .when[data-u="done"]{color:var(--c-mint)}
+.chk input[data-done]{cursor:default}
+.chk input[data-done]:checked + .ct{text-decoration:none}
 
 /* 贴士与季节 */
 .tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
@@ -398,7 +400,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
       <div><dt>处温泉 · 银山温泉和洞爷湖</dt><dd>2</dd></div>
       <div><dt>天滑雪 · 留寿都 + 二世谷</dt><dd>3</dd></div>
       <div><dt>晚私汤 · 洞爷湖洸の謌</dt><dd>1</dd></div>
-      <div><dt>人均日本境内预算（约 2.1 万元）</dt><dd>¥47.8<small>万</small></dd></div>
+      <div><dt>人均日本境内预算（约 2.1 万元）</dt><dd>¥48.2<small>万</small></dd></div>
     </dl>
     <p class="assume">3 人（一对加一位），其中 1 人有 Epic Pass。每晚两间房：东京、山形、函馆、洞爷湖住酒店，二世谷住 Airbnb 上的旅舍 Niseko Club，两间各带浴室。银山温泉 1 月的旅馆已经订满，所以白天去、晚上回山形站前住。住宿价格是 2026-11-30 在一休、携程和 Airbnb 查到的 3 人总价；餐厅都选谷歌地图 4.5 分以上的，评分也是这一天查的。标「估算」的以店家和官网为准。</p>
     <div class="hero-cta">
@@ -579,7 +581,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
         <ul class="tags"><li class="tag" data-k="onsen">温泉</li><li class="tag" data-k="food">美食</li></ul>
         <dl class="day-meta">
           <div><dt>正餐</dt><dd class="meal"><b>洸の謌的法餐晚饭</b> · 含在房费里；早饭在函馆朝市的<b>馬子とやすべ</b>（谷歌 4.5），午饭在洞爷湖温泉街的<b>ザ・トーヤ</b>（4.8）</dd></div>
-          <div><dt>住宿</dt><dd>♨ <a href="https://www.ikyu.com/00003038/?cid=20270112&amp;lc=1&amp;ppc=2&amp;rc=1">洞爺湖 鶴雅リゾート 洸の謌 · 東館 温泉露天風呂付和洋室＜湖側＞48 ㎡ × 2</a> · 2023 年 4 月开业，房里的温泉露天风吕对着洞爷湖，大浴场也有看湖的露天 · 两间含早晚餐 ¥139,494，人均约 ¥46,500</dd></div>
+          <div><dt>住宿</dt><dd>♨ <a href="https://www.ikyu.com/00003038/?cid=20270112&amp;lc=1&amp;ppc=2&amp;rc=1">洞爺湖 鶴雅リゾート 洸の謌 · 東館 温泉露天風呂付和洋室＜湖側＞48 ㎡ × 2</a> · 2023 年 4 月开业，房里的温泉露天风吕对着洞爷湖，大浴场也有看湖的露天 · 两间含早晚餐 ¥150,108，人均约 ¥50,000；已订，到店付</dd></div>
         </dl>
       </header>
       <div class="day-body">
@@ -599,7 +601,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
             <div class="tk-stub"><b>¥6,250</b><span>每人 · D4 · 1.12</span></div>
           </div>
         </div>
-        <p class="note"><b>订房</b><span>这一晚是全程最贵的住宿，也是唯一在房里泡私汤的一晚。在一休订：早割 30 的方案两人间 ¥79,350、单人住一间 ¥60,144，是结算时用 8% 积分抵扣后的价，各只剩 2 间，要在 12/13 前订。携程上同样两间要 9,202 元，贵约 3,100 元。</span></p>
+        <p class="note"><b>订房</b><span>这一晚是全程最贵的住宿，也是唯一在房里泡私汤的一晚。两间已在一休订好，都是早割 30 的方案：两人间 ¥85,388、单人住一间 ¥64,720，到店付。入住当天中午前可以在一休上改成网上刷卡，两间合计降到 ¥139,494。12/28 前可免费取消。入汤税（每人 ¥300）和住宿税（每人 ¥100–500）到店另付。</span></p>
       </div>
     </div>
   </div>
@@ -891,8 +893,8 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
         <figure class="card-ph"><img src="img/stay-toya.jpg" width="800" height="533" alt="冬天的洞爷湖，雪原尽头是湖面、中岛和羊蹄山的倒影" loading="lazy" decoding="async"><figcaption><span>洞爷湖 · 湖面不结冰，对岸是中岛和羊蹄山</span><a href="https://commons.wikimedia.org/wiki/File:Hokkaido-Toya_Lake-xl.jpg">© 洞爺湖町 · CC BY 4.0</a></figcaption></figure>
         <div class="card-top"><h3>洞爷湖 · 房里的露天风吕 ♨</h3><span class="c-when">1/12 · 1 晚</span></div>
         <ul class="opts">
-          <li><a href="https://www.ikyu.com/00003038/?cid=20270112&amp;lc=1&amp;ppc=2&amp;rc=1"><span class="pick">首选</span>洞爺湖 鶴雅リゾート 洸の謌 · 東館 温泉露天風呂付和洋室＜湖側＞48 ㎡ × 2<span class="plat">一休</span></a><span class="meta">4.77 · <b>¥139,494</b> · 含早晚餐 · 人均约 ¥46,500</span><span class="why">鹤雅系，2023 年 4 月开业，在壮瞥温泉的湖边。房里的温泉露天风吕对着湖，大浴场也有看湖的露天；晚饭是法餐。早割 30 的方案两人间 ¥79,350、单人住一间 ¥60,144，是用 8% 积分抵扣后的价，各只剩 2 间，要在 12/13 前订；JR 洞爺駅有免费接送，前一天 20:00 前预约</span></li>
-          <li><a href="https://hotels.ctrip.com/hotels/detail/?hotelId=104646286&amp;checkIn=2027-01-12&amp;checkOut=2027-01-13&amp;adult=2&amp;crn=1">同样两间<span class="plat">携程</span></a><span class="meta"><b>9,202 元</b> · 含早晚餐</span><span class="why">两人住 4,485 元，一人住 4,717 元，合约 ¥211,600，比一休贵约 3,100 元；12/28 前可免费取消</span></li>
+          <li><a href="https://www.ikyu.com/00003038/?cid=20270112&amp;lc=1&amp;ppc=2&amp;rc=1"><span class="pick">已订</span>洞爺湖 鶴雅リゾート 洸の謌 · 東館 温泉露天風呂付和洋室＜湖側＞48 ㎡ × 2<span class="plat">一休</span></a><span class="meta">4.77 · <b>¥150,108</b> · 含早晚餐 · 人均约 ¥50,000</span><span class="why">鹤雅系，2023 年 4 月开业，在壮瞥温泉的湖边。房里的温泉露天风吕对着湖，大浴场也有看湖的露天；晚饭是法餐。两间都订了早割 30 的方案：两人间 ¥85,388、单人住一间 ¥64,720，到店付，12/28 前可免费取消；JR 洞爺駅有免费接送，前一天 20:00 前预约</span></li>
+          <li><a href="https://hotels.ctrip.com/hotels/detail/?hotelId=104646286&amp;checkIn=2027-01-12&amp;checkOut=2027-01-13&amp;adult=2&amp;crn=1">同样两间<span class="plat">携程</span></a><span class="meta"><b>9,202 元</b> · 含早晚餐</span><span class="why">两人住 4,485 元，一人住 4,717 元，合约 ¥211,600，比订下的一休价贵约 2,700 元</span></li>
         </ul>
         <p class="card-note">全程最贵的一晚，特意留着，在一休订。</p>
       </article>
@@ -1013,12 +1015,12 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
       <h2>钱花在哪</h2>
       <p>按 3 人、上面的首选住宿和安排好的那几家餐厅估算，国际机票另算。汇率按 1 元人民币 ≈ 23 日元。住宿和 1/16 的机票是查到的实价，其余是估算。</p>
     </div>
-    <div class="budget-total"><b>¥478,000</b><span>约 2.1 万元人民币 / 人</span></div>
-    <div class="stack" role="img" aria-label="预算构成：住宿 38.9%，餐饮 24.7%，滑雪 15.7%，交通 14.4%，杂项 6.3%">
-      <span style="flex:186;--bc:var(--lamp)"></span><span style="flex:118;--bc:var(--c-mint)"></span><span style="flex:75;--bc:var(--c-ski)"></span><span style="flex:69;--bc:var(--ice)"></span><span style="flex:30;--bc:var(--frost)"></span>
+    <div class="budget-total"><b>¥482,000</b><span>约 2.1 万元人民币 / 人</span></div>
+    <div class="stack" role="img" aria-label="预算构成：住宿 39.4%，餐饮 24.5%，滑雪 15.6%，交通 14.3%，杂项 6.2%">
+      <span style="flex:190;--bc:var(--lamp)"></span><span style="flex:118;--bc:var(--c-mint)"></span><span style="flex:75;--bc:var(--c-ski)"></span><span style="flex:69;--bc:var(--ice)"></span><span style="flex:30;--bc:var(--frost)"></span>
     </div>
     <ul class="legend">
-      <li style="--bc:var(--lamp)"><i></i><span>住宿 8 晚<small>每晚两间：浅草两晚、山形、函馆、洞爷湖洸の謌、二世谷 Niseko Club 三晚；3 人合计约 ¥558,500</small></span><span class="amt">¥186,000<small>≈8,100 元</small></span></li>
+      <li style="--bc:var(--lamp)"><i></i><span>住宿 8 晚<small>每晚两间：浅草两晚、山形、函馆、洞爷湖洸の謌、二世谷 Niseko Club 三晚；洸の謌按订下的到店付金额算；3 人合计约 ¥569,100</small></span><span class="amt">¥190,000<small>≈8,300 元</small></span></li>
       <li style="--bc:var(--c-mint)"><i></i><span>餐饮<small>洞爷湖的晚餐、二世谷的早餐含在房费里；其余按上面安排的店算：SATOブリアン（按 ¥25,000）、米泽牛、寿司三顿、涮涮锅、烤肉、鳗鱼饭</small></span><span class="amt">¥118,000<small>≈5,100 元</small></span></li>
       <li style="--bc:var(--c-ski)"><i></i><span>滑雪<small>3 天雪票和雪具，你在留寿都免费，不含滑雪课</small></span><span class="amt">¥75,000<small>≈3,300 元</small></span></li>
       <li style="--bc:var(--ice)"><i></i><span>交通<small>山形新干线、隼号、特急北斗、JR、巴士和两段出租车（3 人分摊）约 ¥57,000，加新千岁飞东京的机票 ¥11,910（12/1 查）</small></span><span class="amt">¥69,000<small>≈3,000 元</small></span></li>
@@ -1027,9 +1029,9 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
 
     <h3 class="sub">还能怎么调</h3>
     <div class="hbars" role="list">
-      <div class="hbar" role="listitem"><span>再省一点<small class="d">少滑一天，二世谷的涮涮锅换成拉面</small></span><div class="track"><div class="fill" style="width:91%;--bc:var(--ice)"></div></div><span class="val">¥445,000<small>≈1.9 万元</small></span></div>
-      <div class="hbar" role="listitem"><span>本攻略<small class="d">住得朴素，吃谷歌 4.5 分以上的店</small></span><div class="track"><div class="fill" style="width:97.9%;--bc:var(--lamp)"></div></div><span class="val">¥478,000<small>≈2.1 万元</small></span></div>
-      <div class="hbar" role="listitem"><span>吃得再好一点<small class="d">二世谷第一晚的拉面也换成大餐</small></span><div class="track"><div class="fill" style="width:100%;--bc:var(--frost)"></div></div><span class="val">¥488,000<small>≈2.1 万元</small></span></div>
+      <div class="hbar" role="listitem"><span>再省一点<small class="d">少滑一天，二世谷的涮涮锅换成拉面</small></span><div class="track"><div class="fill" style="width:91.3%;--bc:var(--ice)"></div></div><span class="val">¥449,000<small>≈2.0 万元</small></span></div>
+      <div class="hbar" role="listitem"><span>本攻略<small class="d">住得朴素，吃谷歌 4.5 分以上的店</small></span><div class="track"><div class="fill" style="width:98%;--bc:var(--lamp)"></div></div><span class="val">¥482,000<small>≈2.1 万元</small></span></div>
+      <div class="hbar" role="listitem"><span>吃得再好一点<small class="d">二世谷第一晚的拉面也换成大餐</small></span><div class="track"><div class="fill" style="width:100%;--bc:var(--frost)"></div></div><span class="val">¥492,000<small>≈2.1 万元</small></span></div>
     </div>
 
     <h3 class="sub">JR 通票划不划算</h3>
@@ -1078,7 +1080,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
     </div>
     <div class="chk-top"><span class="chk-count">已完成 <b id="chkDone">0</b> / <span id="chkAll">16</span></span></div>
     <ul class="chk">
-      <li><label><input type="checkbox" id="c-hikari"><span class="ct">洞爷湖 洸の謌 1/12 東館 湖侧露天风吕和洋室两间（一休）<small>早割 30 含法餐晚饭和早餐，两人间 ¥79,350 + 单人住一间 ¥60,144，各只剩 2 间，要在 12/13 前订；洞爺駅的接送前一天 20:00 前预约</small></span><span class="when" data-u="now">立即</span></label></li>
+      <li><label><input type="checkbox" id="c-hikari" data-done checked disabled><span class="ct">洞爷湖 洸の謌 1/12 東館 湖侧露天风吕和洋室两间（一休）<small>早割 30 含法餐晚饭和早餐，两人间 ¥85,388 + 单人住一间 ¥64,720，到店付；12/28 前可免费取消</small></span><span class="when" data-u="done">已订</span></label></li>
       <li><label><input type="checkbox" id="c-club"><span class="ct">二世谷 Niseko Club 1/13–1/16 两间（Airbnb）<small>两人间三晚 ¥132,024，单人间三晚 ¥104,046，分开下单；12/14 前免费取消</small></span><span class="when" data-u="now">立即</span></label></li>
       <li><label><input type="checkbox" id="c-flight"><span class="ct">国际机票：1/9 到东京，1/17 从东京回</span><span class="when" data-u="now">立即</span></label></li>
       <li><label><input type="checkbox" id="c-sato"><span class="ct">1/9 晚 SATOブリアン 三位（网上预约）<small>本店和にごう 1 月的先行预约在 OMAKASE，日本时间 12/10 12:00 截止，每位另收 ¥390；订不到再试さんごう（12/15 12:00 开放），都没有就订浅草今半 18:00</small></span><span class="when" data-u="now">立即</span></label></li>
@@ -1089,7 +1091,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
       <li><label><input type="checkbox" id="c-rail"><span class="ct">新干线和特急指定席<small>乘车日前 1 个月开售：1/10 的つばさ 131 号、133 号、158 号 12/10 起，1/11 的はやぶさ 11 号 12/11 起，1/12 的北斗 7 号 12/12 起；三连休的车早订</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
       <li><label><input type="checkbox" id="c-ginzan"><span class="ct">银山温泉：查冬季巴士时刻和入场规则<small>はながさバス的冬季时刻、今年冬天傍晚是否要预约门票，12 月看银山温泉官网；记下回大石田的末班车</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
       <li><label><input type="checkbox" id="c-gear"><span class="ct">雪具雪服：留寿都 1/13 一天，比罗夫 1/14–1/15 两天；旅行保险（含滑雪）</span><span class="when" data-u="month">出发前 1 个月</span></label></li>
-      <li><label><input type="checkbox" id="c-taxi"><span class="ct">1/13 的两段出租车：洸の謌 → 留寿都，留寿都 → Niseko Club<small>前一段请酒店约，后一段请旅舍或留寿都的酒店前台约；1/16 早上旅舍 → 倶知安站也先约好</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
+      <li><label><input type="checkbox" id="c-taxi"><span class="ct">洸の謌的接送和 1/13 的两段出租车<small>洞爺駅 → 洸の謌的免费接送 1/11 20:00 前向酒店约；洸の謌 → 留寿都请酒店约，留寿都 → Niseko Club 请旅舍或留寿都的酒店前台约；1/16 早上旅舍 → 倶知安站也先约好</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
       <li><label><input type="checkbox" id="c-epic"><span class="ct">同伴 1/13 的留寿都一日券两张；二世谷一日券 1/14、1/15<small>你带实体 Epic 卡和带照片的证件</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
       <li><label><input type="checkbox" id="c-food1"><span class="ct">订餐厅（前半程）：1/10 米沢牛 登起波 山形店 19:45，1/11 大門 福寿し 18:30<small>三连休期间位子紧，早订；订位时确认当天营不营业</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
       <li><label><input type="checkbox" id="c-food2"><span class="ct">订餐厅（后半程）：1/14 しゃぶしゃぶ森，1/15 千春鮨，1/16 午 鮨 たくつ 11:30，1/16 晚 江戸前焼肉 岡本 19:30<small>1/16 中午 13:17 要上去机场的车；1/15 往返倶知安町的出租车也先约</small></span><span class="when" data-u="month">出发前 1 个月</span></label></li>
@@ -1110,7 +1112,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
       <div class="tip"><h3>为什么提前一天回东京</h3><p>新千岁机场大雪时常延误或取消。1/16 先飞回东京住一晚，就算晚几个小时，也不会误 1/17 的国际航班。</p></div>
       <div class="tip"><h3>三连休</h3><p>1/9–1/11 是成人の日三连休：东京的酒店贵一倍，银山温泉人多，新干线的指定席要在开售当天订。1/12 起就是平日了。</p></div>
       <div class="tip"><h3>旅舍的规矩</h3><p>Niseko Club 在 Airbnb 上订，一间一间分开下单。入住 14:00–24:00，退房 10:00；早餐 7:30–8:30；客厅和厨房与其他住客共用，用完自己洗好收好。12/14 前可以免费取消。</p></div>
-      <div class="tip"><h3>在哪订便宜</h3><p>洸の謌在一休订，比携程便宜约 3,100 元，一休的价要注册会员、结算时用积分抵扣。其余几晚两边差不多，东京和函馆携程略便宜。</p></div>
+      <div class="tip"><h3>在哪订便宜</h3><p>洸の謌已在一休订好，到店付比携程便宜约 2,700 元；改成网上刷卡还能再省约 460 元。其余几晚两边差不多，东京和函馆携程略便宜。</p></div>
       <div class="tip"><h3>餐厅怎么挑的</h3><p>都是谷歌地图 4.5 分以上、评价条数不太少的店，评分是 2026-11-30 查的，SATOブリアン 是 12-01 查的。浅草面向游客的店评分普遍偏高，所以优先选了老字号。价位和每天的营业时间没能逐家核对，订位时确认。</p></div>
       <div class="tip"><h3>支付</h3><p>酒店基本都能刷卡；居酒屋小店、出租车和巴士要备现金。</p></div>
       <div class="tip"><h3>税费</h3><p>北海道 2026/4/1 起收住宿税，按人按晚另付；出境税 2026/7/1 起涨到 ¥3,000。</p></div>
@@ -1431,7 +1433,7 @@ h3.sub{font:700 20px/1.4 var(--f-display);margin:48px 0 16px}
     var done = document.getElementById('chkDone'); document.getElementById('chkAll').textContent = boxes.length;
     function upd(){ done.textContent = boxes.filter(function(b){ return b.checked; }).length; }
     boxes.forEach(function(b){
-      b.checked = !!saved[b.id];
+      b.checked = b.hasAttribute('data-done') || !!saved[b.id];
       b.addEventListener('change', function(){ saved[b.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} upd(); });
     });
     upd();
