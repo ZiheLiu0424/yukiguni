@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08111F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="今天去哪">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<title>今天去哪 · 雪国北行</title>
+<style>
+:root{
+  --night:#08111F; --night-2:#0E1A2D; --night-3:#162940;
+  --snow:#EAF1F7; --frost:#97A9BF; --ice:#8EC9E8; --lamp:#F3B562; --ember:#EA8E80; --mint:#86D1B4;
+  --line:rgba(234,241,247,.13);
+  --f:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--snow);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--ice)}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:15px}
+.clock{font:500 13px var(--mono);color:var(--frost)}
+.clock b{color:var(--snow);font-weight:500}
+.days{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;margin:0 -4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;border:1px solid var(--line);background:transparent;color:var(--frost);border-radius:999px;padding:7px 11px;font:500 13px var(--f);cursor:pointer}
+.days button b{display:block;font:500 11px var(--mono);color:var(--frost)}
+.days button.on{background:var(--snow);color:var(--night);border-color:var(--snow)}
+.days button.on b{color:var(--night)}
+.days button.today:not(.on){border-color:var(--lamp);color:var(--lamp)}
+.banner{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--night-2);border:1px solid var(--line);font-size:14px;color:var(--frost)}
+.banner b{color:var(--lamp);font-size:20px;font-weight:600}
+h1{font-size:24px;line-height:1.3;margin:18px 0 2px}
+.sub{color:var(--frost);font-size:14px;margin:0}
+.next{margin:16px 0 0;padding:18px;border-radius:18px;background:linear-gradient(160deg,#1b3350,#0f1f36);border:1px solid rgba(243,181,98,.45)}
+.next .k{font:600 12px var(--mono);letter-spacing:.14em;color:var(--lamp)}
+.next .t{font:600 30px/1.15 var(--mono);margin:6px 0 2px}
+.next .in{font-size:14px;color:var(--lamp)}
+.next .w{font-size:18px;font-weight:700;margin:8px 0 4px}
+.next .h{font-size:14.5px;color:var(--snow);opacity:.88;margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;background:var(--lamp);color:var(--night);font-weight:700;font-size:15px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--snow);border:1px solid var(--line);font-weight:500}
+.warn{display:inline-block;font-size:12px;font-weight:600;color:var(--night);background:var(--ember);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.ok{display:inline-block;font-size:12px;font-weight:600;color:var(--night);background:var(--mint);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.now{margin:12px 0 0;font-size:14px;color:var(--frost)}
+.now b{color:var(--snow);font-weight:600}
+h2{font-size:15px;letter-spacing:.1em;color:var(--frost);font-weight:600;margin:26px 0 8px}
+ol.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.list li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.list time{font:500 14px/1.5 var(--mono);color:var(--lamp)}
+ol.list .w{font-weight:600}
+ol.list .h{font-size:14px;color:var(--frost);margin-top:2px}
+ol.list .m{font-size:13px;margin-top:4px}
+ol.list li.past{opacity:.42}
+ol.list li.cur{background:rgba(243,181,98,.08);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:10px}
+.stay{padding:14px 16px;border-radius:14px;background:var(--night-2);border:1px solid var(--line)}
+.stay .n{font-weight:700}
+.stay .h{font-size:14px;color:var(--frost);margin-top:2px}
+.foot{margin-top:28px;font-size:13px;color:var(--frost)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand">❄ 今天去哪</span><span class="clock">日本时间 <b id="clock">--:--</b></span></div>
+  <nav class="days" id="days" aria-label="选择哪一天"></nav>
+  <div id="banner"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <section id="next"></section>
+  <h2>今天的安排</h2>
+  <ol class="list" id="list"></ol>
+  <h2>今晚住哪</h2>
+  <div class="stay" id="stay"></div>
+  <p class="foot">按日本时间自动切到当天。时刻以车站、航空公司和店家为准；标「还没订」的出发前要订好。<br><a href="./">看完整攻略 →</a></p>
+</div>
+
+<script>
+/* 每一项：t 显示的时间，s 排序用的分钟数（不填就按 t 算），w 做什么，h 怎么去 / 注意事项，p 地图上搜的地点，m 导航方式（transit / walking / driving），todo 还没订 */
+var STAYS = {
+  haneda:{n:'ヴィラフォンテーヌ グランド 羽田空港',h:'和羽田第 3 航站楼室内相连；18:00 以后入住，早到先寄行李',p:'ヴィラフォンテーヌ グランド 羽田空港'},
+  hakodate:{n:'函館国際ホテル（函馆国际酒店）',h:'大手町，函馆站和朝市附近；15:00 起入住，11:00 前退房；有温泉大浴场',p:'函館国際ホテル'},
+  toya:{n:'洞爺湖 鶴雅リゾート 洸の謌',h:'房里有对着湖的露天风吕；含早晚餐，19:00 前入住；到店付款',p:'洞爺湖 鶴雅リゾート 洸の謌'},
+  niseko:{n:'二世谷比罗夫的别墅（Airbnb）',h:'16:00 后密码盒自助入住，10:00 前退房；具体地址和密码看爱彼迎订单',p:'ニセコ ひらふ'},
+  tokyo:{n:'三井ガーデンホテル日本橋プレミア',h:'地下连着三越前站和 JR 新日本橋站；15:00 起入住，12:00 前退房',p:'三井ガーデンホテル日本橋プレミア'},
+  home:{n:'回程，不住了',h:'',p:''}
+};
+var DAYS = [
+ {d:'2027-01-09',n:'D1',c:'东京 · 羽田',stay:'haneda',items:[
+  {t:'13:30',w:'到羽田第 3 航站楼',h:'东航 MU537 9:35 从上海虹桥起飞，13:30 到',p:'羽田空港第3ターミナル',m:'walking'},
+  {t:'14:00',w:'去酒店寄行李',h:'酒店和航站楼室内相连，走约 2 分钟；18:00 以后才能入住',p:'ヴィラフォンテーヌ グランド 羽田空港',m:'walking'},
+  {t:'18:05',w:'出发去阿佐谷',h:'东京单轨到浜松町 → JR 山手线到新宿 → JR 総武线各站停车到阿佐ケ谷，约 1 小时，¥959。中央线快速周六不停阿佐ケ谷',p:'阿佐ケ谷駅',m:'transit'},
+  {t:'19:30',w:'SATOブリアン 本店吃和牛',h:'三位已订，佐藤スペシャルコース ¥28,800/人，到店付；迟到 20 分钟以上可能被取消',p:'SATOブリアン 本店 阿佐ヶ谷',m:'walking',ok:1},
+  {t:'21:30',w:'回羽田，办入住',h:'原路返回，约 1 小时',p:'ヴィラフォンテーヌ グランド 羽田空港',m:'transit'},
+  {t:'22:30',w:'睡前',h:'明早 8:15 退房，9:45 的航班从第 2 航站楼走'}]},
+ {d:'2027-01-10',n:'D2',c:'飞函馆',stay:'hakodate',items:[
+  {t:'08:15',w:'退房，去第 2 航站楼',h:'在第 3 航站楼坐免费的航站楼巴士，办全日空登机手续',p:'羽田空港第2ターミナル',m:'transit'},
+  {t:'09:45',w:'全日空 NH553 飞函馆',h:'11:05 到函馆，三人已出票，每人托运 23 kg',p:'函館空港',m:'transit',ok:1},
+  {t:'11:25',w:'机场巴士到函館駅前，去酒店寄行李',h:'巴士约 20 分钟，¥700；酒店 15:00 起入住',p:'函館国際ホテル',m:'transit'},
+  {t:'12:20',w:'吃函馆盐拉面',h:'坐市电到十字街，走到末広町的 Yamazaki Youfuku Ten；周日没开就吃函馆站附近的養和軒ぷらす',p:'Yamazaki Youfuku Ten Hakodate',m:'transit'},
+  {t:'13:30',w:'金森红砖仓库 → 八幡坂 → 元町',h:'看教堂和旧函馆区公会堂；累了去元町的 Café D\'ici',p:'金森赤レンガ倉庫',m:'walking'},
+  {t:'16:00',w:'函馆山缆车上山看夜景',h:'日落 16:25 前后，往返 ¥1,800；起雾看不到就明晚再来',p:'函館山ロープウェイ 山麓駅',m:'walking'},
+  {t:'17:30',w:'下山，回酒店入住',h:'坐市电回函馆站',p:'函館国際ホテル',m:'transit'},
+  {t:'18:30',w:'サクパマタパ 吃成吉思汗烤羊肉',h:'三位已订 18:30，店员帮着烤；之后看 Hakodate Winter Lights（亮到 22:00）',p:'サクパマタパ 函館',m:'walking',ok:1},
+  {t:'21:00',w:'回酒店泡温泉大浴场',h:'',p:'函館国際ホテル',m:'walking'}]},
+ {d:'2027-01-11',n:'D3',c:'函馆',stay:'hakodate',items:[
+  {t:'07:30',w:'朝市吃海鲜盖饭',h:'どんぶり横丁的馬子とやすべ，7:00 开门',p:'馬子とやすべ 函館朝市',m:'walking'},
+  {t:'09:00',w:'市电去汤之川温泉',h:'函館駅前上车，约 30 分钟；买市电一日券（约 ¥600）',p:'湯の川温泉駅',m:'transit'},
+  {t:'09:45',w:'热带植物园看猴子泡温泉',h:'走约 15 分钟，¥300；回电车站时泡一下站旁的免费足汤',p:'函館市熱帯植物園',m:'walking'},
+  {t:'11:30',w:'Aoi Shokudo 吃午饭',h:'和食，在汤之川温泉街',p:'Aoi Shokudo Yunokawa Hakodate',m:'walking'},
+  {t:'13:00',w:'去五稜郭',h:'市电到五稜郭公園前约 15 分钟，再走约 15 分钟；先沿护城河走一圈',p:'五稜郭公園',m:'transit'},
+  {t:'15:45',w:'上五稜郭塔',h:'¥1,200；日落后护城河亮灯「五稜星の夢」',p:'五稜郭タワー',m:'walking'},
+  {t:'17:15',w:'市电回函館駅前',h:'约 17 分钟',p:'函館駅',m:'transit'},
+  {t:'18:00',w:'大門 福寿し 吃寿司',h:'16:00 开门，周日休',p:'大門 福寿し 函館',m:'walking',todo:1},
+  {t:'20:00',w:'函馆山夜景，或回酒店泡温泉',h:'昨晚没看成就再上去',p:'函館山ロープウェイ 山麓駅',m:'transit'}]},
+ {d:'2027-01-12',n:'D4',c:'洞爷湖',stay:'toya',items:[
+  {t:'07:30',w:'再去朝市吃早饭',h:'换一家すしの鮮昇；没开就还吃馬子とやすべ',p:'すしの鮮昇 函館朝市',m:'walking'},
+  {t:'09:15',w:'退房，走到函馆站',h:'约 10 分钟',p:'函館駅',m:'walking'},
+  {t:'09:45',w:'特急北斗 函館 → 洞爺',h:'约 11:40 到，全车指定席，三人每人 ¥6,250；订好后核对车次和到站时间',p:'洞爺駅',m:'transit',todo:1},
+  {t:'12:00',w:'打车去洞爷湖温泉街吃午饭',h:'约 15 分钟（约 ¥3,000）；カフェ＆レストラン ザ・トーヤ',p:'カフェ&レストラン ザ・トーヤ 洞爺湖',m:'driving'},
+  {t:'13:30',w:'湖边走走，打车去酒店',h:'天晴能看到中岛和羊蹄山；打车约 10 分钟（约 ¥2,000）',p:'洞爺湖 鶴雅リゾート 洸の謌',m:'driving'},
+  {t:'15:00',w:'入住，泡房里的露天风吕',h:'日落 16:20 前后；到店付房费，入汤税另付',p:'',m:''},
+  {t:'18:00',w:'酒店的法餐晚饭',h:'含在房费里',p:'',m:''},
+  {t:'20:30',w:'去大浴场的露天再泡一次',h:'睡前请前台约好明早 9:00 去留寿都的出租车',p:'',m:''}]},
+ {d:'2027-01-13',n:'D5',c:'留寿都 → 二世谷',stay:'niseko',items:[
+  {t:'07:00',w:'在露天风吕看湖上日出',h:'日出约 7:05',p:'',m:''},
+  {t:'08:00',w:'早餐，退房',h:'',p:'',m:''},
+  {t:'09:00',w:'打车去留寿都',h:'带着行李，约 35 分钟（约 ¥11,000）；箱子放ルスツリゾートホテル一楼的特大寄存柜，¥1,000，只能刷卡或手机支付',p:'ルスツリゾートホテル',m:'driving'},
+  {t:'09:45',w:'换雪票，租雪具，滑到 15:00',h:'带实体 Epic 卡和带照片的证件；两位同伴买一日券',p:'ルスツリゾート',m:'walking'},
+  {t:'15:15',w:'还雪具，取行李',h:'',p:'',m:''},
+  {t:'15:30',w:'打车去二世谷的别墅',h:'约 45 分钟（约 ¥13,000），请留寿都的酒店前台约车；16:00 后用密码盒自助入住，地址看爱彼迎订单',p:'ニセコ ひらふ',m:'driving'},
+  {t:'18:30',w:'AFURI 雪ニセコ 吃柚子盐拉面',h:'离别墅约 3 km，坐班车或打车；回来路上在便利店买明天的早饭',p:'AFURI 雪ニセコ',m:'driving'}]},
+ {d:'2027-01-14',n:'D6',c:'比罗夫滑雪',stay:'niseko',items:[
+  {t:'07:30',w:'在别墅吃早饭',h:'',p:'',m:''},
+  {t:'08:30',w:'去 Grand Hirafu，取雪具',h:'约 3 km，坐班车（全山雪票免费）或打车；雪具连租两天',p:'ニセコグラン・ヒラフ',m:'driving'},
+  {t:'09:00',w:'滑雪',h:'初学者上午半天课，其他人往上滑；All Mountain 一日券 ¥13,500',p:'',m:''},
+  {t:'12:00',w:'山上吃午饭',h:'',p:'',m:''},
+  {t:'15:30',w:'收板，雪具寄在租赁店',h:'',p:'',m:''},
+  {t:'16:00',w:'泡比罗夫的日归温泉',h:'冬季约 ¥2,500，去之前确认营业时间',p:'',m:''},
+  {t:'18:00',w:'しゃぶしゃぶ森 吃和牛涮涮锅',h:'三位已订，¥18,000/人，到店付；想夜滑的话 Grand Hirafu 开到约 20:30',p:'しゃぶしゃぶ森 ニセコ',m:'driving',ok:1}]},
+ {d:'2027-01-15',n:'D7',c:'花园滑雪',stay:'niseko',items:[
+  {t:'07:30',w:'在别墅吃早饭',h:'',p:'',m:''},
+  {t:'08:30',w:'去 Hanazono 滑粉雪',h:'从 Grand Hirafu 滑过去，或坐雪场之间的接驳巴士',p:'HANAZONO ニセコ',m:'driving'},
+  {t:'12:00',w:'Hanazono 山脚吃午饭',h:'',p:'',m:''},
+  {t:'15:00',w:'滑回比罗夫，还雪具',h:'',p:'',m:''},
+  {t:'18:00',w:'千春鮨 吃寿司',h:'打车约 10 分钟（单程约 ¥3,000），17:00 开门',p:'千春鮨 倶知安',m:'driving',todo:1},
+  {t:'21:00',w:'收拾行李',h:'明早 10:00 前退房，9:34 的车去小樽；请别墅或出租车公司约好 9:00 的车',p:'',m:''}]},
+ {d:'2027-01-16',n:'D8',c:'小樽 → 东京',stay:'tokyo',items:[
+  {t:'07:30',w:'早饭，退房',h:'10:00 前退房',p:'',m:''},
+  {t:'09:00',w:'打车去倶知安站',h:'约 10 分钟',p:'倶知安駅',m:'driving'},
+  {t:'09:34',w:'JR 函馆本线 倶知安 → 小樽',h:'10:47 到，¥1,380；错过这班下一班是 11:46。JR 停运就坐 10:40 倶知安十字街的高速ニセコ号巴士',p:'小樽駅',m:'transit'},
+  {t:'10:50',w:'小樽站寄行李，去看运河',h:'走约 10 分钟',p:'小樽運河',m:'walking'},
+  {t:'11:30',w:'鮨 たくつ 吃寿司',h:'在小樽站前，吃完走几步就是车站',p:'たくつ 小樽',m:'walking',todo:1},
+  {t:'13:17',w:'快速エアポート 小樽 → 新千岁机场',h:'14:37 到，¥2,040，中途经过札幌不用换车',p:'新千歳空港',m:'transit'},
+  {t:'14:45',w:'托运行李，买伴手礼',h:'白色恋人、ROYCE 生巧、六花亭',p:'',m:''},
+  {t:'17:10',w:'日航 JL518 飞羽田',h:'19:00 到第 1 航站楼，三人已出票',p:'羽田空港第1ターミナル',m:'transit',ok:1},
+  {t:'19:15',w:'去日本桥的酒店',h:'京急到日本橋，换银座线一站到三越前，约 40 分钟；酒店和车站地下相连',p:'三井ガーデンホテル日本橋プレミア',m:'transit'},
+  {t:'20:30',w:'坐银座线去浅草',h:'三越前 → 浅草 12 分钟；航班晚点太多就在酒店附近吃',p:'江戸前焼肉 岡本 浅草',m:'transit'},
+  {t:'21:00',w:'江戸前焼肉 岡本 吃和牛烤肉',h:'开到 23:00，最后点单 22:30；吃完看一眼亮灯的浅草寺，坐银座线回酒店',p:'江戸前焼肉 岡本 浅草',m:'walking',todo:1}]},
+ {d:'2027-01-17',n:'D9',c:'东京 · 浅草',stay:'tokyo',items:[
+  {t:'09:00',w:'早饭',h:'今天走的那位收拾行李、退房，行李寄存在酒店',p:'',m:''},
+  {t:'10:30',w:'去浅草，逛仲见世和浅草寺',h:'三越前坐银座线 12 分钟',p:'浅草寺',m:'transit'},
+  {t:'11:30',w:'江戸定 吃鳗鱼饭',h:'11:30 开门',p:'江戸前うなぎ 釜めし 江戸定 浅草本店',m:'walking'},
+  {t:'下午',s:810,w:'飞香港的那位去机场',h:'回酒店取行李，国际航班提前 3 小时到；去羽田：银座线到日本橋换都营浅草线（直通京急），约 40 分钟',p:'',m:''},
+  {t:'晚上',s:1140,w:'另外两位在东京吃最后一顿，早点睡',h:'明早要赶去成田',p:'',m:''}]},
+ {d:'2027-01-18',n:'1/18',c:'回程',stay:'home',items:[
+  {t:'06:30',w:'退房',h:'把护照、登机信息准备好',p:'',m:''},
+  {t:'07:11',w:'JR 新日本橋站坐总武快速线去成田',h:'8:48 到成田空港；能坐早一班更稳',p:'成田空港',m:'transit'},
+  {t:'10:55',w:'同伴：东航 MU272 成田 T2 → 上海浦东',h:'',p:'成田空港 第2ターミナル',m:'walking'},
+  {t:'11:10',w:'你：ZIPAIR ZG016 成田 T1 → 休斯敦',h:'当地时间 08:10 到休斯敦',p:'成田空港 第1ターミナル',m:'walking',ok:1}]}
+];
+
+function mins(it){ if (it.s != null) return it.s; var m = /^(\d\d):(\d\d)$/.exec(it.t); return m ? (+m[1])*60 + (+m[2]) : 0; }
+function jst(){
+  var o = {}; new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
+  return { date:o.year + '-' + o.month + '-' + o.day, min:(+o.hour)*60 + (+o.minute), hm:o.hour + ':' + o.minute };
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function mapUrl(q, mode){
+  if (!q) return '';
+  return mode ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + '&travelmode=' + mode
+              : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+function dur(m){ var h = Math.floor(m/60), r = m % 60; return (h ? h + ' 小时 ' : '') + (r || !h ? r + ' 分钟' : ''); }
+function wd(d){ return '日一二三四五六'[new Date(d + 'T12:00:00+09:00').getUTCDay()]; }
+function badge(it){ return it.todo ? '<span class="warn">还没订</span>' : it.ok ? '<span class="ok">已订</span>' : ''; }
+
+var sel = null;
+function render(){
+  var now = jst();
+  document.getElementById('clock').textContent = now.hm;
+  var todayIdx = DAYS.findIndex(function(d){ return d.d === now.date; });
+  var idx = sel != null ? sel : (todayIdx >= 0 ? todayIdx : (now.date < DAYS[0].d ? 0 : DAYS.length - 1));
+  var day = DAYS[idx], isToday = idx === todayIdx;
+
+  document.getElementById('days').innerHTML = DAYS.map(function(d, i){
+    return '<button type="button" data-i="' + i + '" class="' + (i === idx ? 'on ' : '') + (i === todayIdx ? 'today' : '') + '"><b>' + d.n + '</b>' + d.d.slice(5).replace('-', '/') + '</button>';
+  }).join('');
+
+  var ban = '';
+  if (now.date < DAYS[0].d){
+    var left = Math.round((new Date(DAYS[0].d + 'T00:00:00+09:00') - new Date(now.date + 'T00:00:00+09:00')) / 86400000);
+    ban = '<p class="banner">距离出发还有 <b>' + left + '</b> 天。到了日本，打开这页就会自动显示当天的安排。</p>';
+  } else if (now.date > DAYS[DAYS.length - 1].d){
+    ban = '<p class="banner">这趟旅程已经结束。</p>';
+  }
+  document.getElementById('banner').innerHTML = ban;
+
+  document.getElementById('title').textContent = day.n + ' · ' + day.c;
+  document.getElementById('sub').textContent = day.d.replace(/-/g, '/') + '（周' + wd(day.d) + '）' + (isToday ? ' · 今天' : '');
+
+  var items = day.items, nextI = -1, curI = -1;
+  if (isToday){
+    for (var i = 0; i < items.length; i++){ if (mins(items[i]) > now.min){ nextI = i; break; } curI = i; }
+  } else if (now.date < day.d){ nextI = 0; }
+  var nx = '';
+  if (nextI >= 0){
+    var it = items[nextI], left2 = isToday ? mins(it) - now.min : null;
+    nx = '<div class="next"><div class="k">' + (isToday ? '下一站' : '这天第一站') + '</div>'
+       + '<div class="t">' + esc(it.t) + '</div>'
+       + (left2 != null ? '<div class="in">还有 ' + dur(left2) + '</div>' : '')
+       + '<div class="w">' + esc(it.w) + badge(it) + '</div>'
+       + (it.h ? '<p class="h">' + esc(it.h) + '</p>' : '')
+       + (it.p ? '<div class="btns"><a class="btn" href="' + mapUrl(it.p, it.m || 'transit') + '">导航过去</a><a class="btn ghost" href="' + mapUrl(it.p) + '">在地图上看</a></div>' : '')
+       + '</div>';
+    if (isToday && curI >= 0) nx += '<p class="now">现在：<b>' + esc(items[curI].w) + '</b></p>';
+  } else if (isToday){
+    var tm = DAYS[idx + 1], last = items[items.length - 1];
+    nx = '<div class="next"><div class="k">今天最后一站</div><div class="t">' + esc(last.t) + '</div>'
+       + '<div class="w">' + esc(last.w) + badge(last) + '</div>'
+       + (last.h ? '<p class="h">' + esc(last.h) + '</p>' : '')
+       + (last.p ? '<div class="btns"><a class="btn" href="' + mapUrl(last.p, last.m || 'transit') + '">导航过去</a></div>' : '')
+       + '</div>'
+       + (tm ? '<p class="now">明天 <b>' + esc(tm.items[0].t) + '</b>：' + esc(tm.items[0].w) + '</p>' : '');
+  }
+  document.getElementById('next').innerHTML = nx;
+
+  document.getElementById('list').innerHTML = items.map(function(it, i){
+    var cls = isToday ? (i < curI ? 'past' : i === curI ? 'cur' : '') : (now.date > day.d ? 'past' : '');
+    return '<li class="' + cls + '"><time>' + esc(it.t) + '</time><div><div class="w">' + esc(it.w) + badge(it) + '</div>'
+      + (it.h ? '<div class="h">' + esc(it.h) + '</div>' : '')
+      + (it.p ? '<div class="m"><a href="' + mapUrl(it.p, it.m || 'transit') + '">导航</a> · <a href="' + mapUrl(it.p) + '">地图</a></div>' : '')
+      + '</div></li>';
+  }).join('');
+
+  var st = STAYS[day.stay];
+  document.getElementById('stay').innerHTML = '<div class="n">' + esc(st.n) + '</div>' + (st.h ? '<div class="h">' + esc(st.h) + '</div>' : '')
+    + (st.p ? '<div class="btns"><a class="btn ghost" href="' + mapUrl(st.p, 'transit') + '">导航回住处</a></div>' : '');
+}
+document.getElementById('days').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var i = +b.getAttribute('data-i'); var t = DAYS.findIndex(function(d){ return d.d === jst().date; });
+  sel = i === t ? null : i; render(); window.scrollTo(0, 0);
+});
+render();
+setInterval(function(){ render(); }, 30000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
